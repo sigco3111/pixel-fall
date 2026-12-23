@@ -1,6 +1,6 @@
-# 픽셀 폴 (PIXEL FALL) · v0.3.2
+# 픽셀 폴 (PIXEL FALL) · v0.4.0
 
-드러난 색을 골라 야간 관측 그림을 복원하는 퍼즐입니다. 수작업 스테이지 5개와 10개 테마에서 생성한 스테이지 100개가 있습니다. 대기열은 2단 고정 그리드입니다. 앞줄·뒷줄 어디든 표시된 프리즘을 바로 탭하거나 숫자 키 1–0을 눌러 7칸 발사대에 올립니다. 가로로 넘기지 않아도 됩니다.
+드러난 색을 골라 야간 관측 그림을 복원하는 퍼즐입니다. 수작업 스테이지 5개, 생성 스테이지 100개, 새 관측 그림 스테이지 10개가 있습니다. 대기열은 2단 고정 그리드입니다. 앞줄·뒷줄 어디든 표시된 프리즘을 바로 탭하거나 숫자 키 1–0을 눌러 7칸 발사대에 올립니다. 가로로 넘기지 않아도 됩니다.
 
 실선 프리즘은 열 아래에 같은 색이 있어 바로 쏠 수 있습니다. 점선 프리즘은 같은 색이 드러날 때까지 기다립니다. 발사대에 빈칸도 없고 쏠 수 있는 색도 없으면 실패합니다. 맞은 타일의 낱점은 모래받이에 떨어져 빠집니다. 같은 열의 살아 있는 픽셀이 타격으로 생긴 빈칸을 메워 내려앉고, 다음 발은 내려앉은 새 바닥의 색을 확인합니다. 복원한 그림과 최고 기록은 갤러리에 남습니다.
 
@@ -10,6 +10,11 @@
 - 수정하려면 이 디렉터리에서 `python3 -m http.server 8000`을 실행하고 `http://localhost:8000/`을 엽니다. `python3 build.py --esbuild /path/to/esbuild`로 단일 HTML을 다시 만듭니다.
 - 그림 원본과 탄약 배치는 `stage-atlas.json`에 굽고, 브라우저용 동일 데이터를 `stage-atlas.mjs`에 함께 생성합니다. 런타임에 서버에서 그림을 받거나 그림을 새로 생성하지 않습니다. `node bake-atlas.mjs`로 재현할 수 있습니다.
 - 완료 여부와 최고 점수는 브라우저에만 저장합니다. 브라우저의 로컬 저장이 차단된 경우에도 플레이할 수 있습니다. 새로고침 뒤에는 기록이 보존되지 않습니다.
+
+## v0.4.0: 별빛 항해와 별빛 지평
+
+- 기존 105판의 그림·대기열·번호는 그대로 두고 두 관측 구역에 새 그림 퍼즐 10개(106–115번)를 추가했습니다. 별빛 항해는 행성 사이의 비행선, 별빛 지평은 산맥과 도시의 실루엣을 담았습니다.
+- 새 그림은 CC0 소재를 재배치해 36×26 픽셀과 게임의 6색 팔레트로 변환했습니다. 새 대기열도 해법과 색별 탄약을 검증했습니다. 검증한 해법은 대기 중인 프리즘 5칸 이하로 마칩니다. 기존 기록은 그대로 이어집니다.
 
 ## v0.3.2: 색 계기판
 
@@ -44,11 +49,12 @@
 
 ## 출처
 
-스테이지와 UI는 새로 만들었습니다. 참고 장르의 발사대/대기열 규칙 외에 기존 게임의 이름·아트·스테이지 데이터·화면·음원은 사용하지 않았습니다.
+초기 스테이지와 UI는 새로 만들었습니다. 106–115번은 아래 CC0 소재를 레이어로 재구성했습니다. 참고 장르의 발사대/대기열 규칙 외에 기존 게임의 이름·아트·스테이지 데이터·화면·음원은 사용하지 않았습니다.
 
 | 리소스 | 작성자·출처 | 사용 및 라이선스 |
 | --- | --- | --- |
 | Hit Spark | Patch 및 Hugo Duprez, [PixelFX 한국어판](https://github.com/sigco3111/pixelfx-ko), 커밋 `12631e3a175172dda11c4e0b5f04a69b8bf80a90` | 필수 모듈만 묶고 색을 재설정. `vendor/PIXELFX-LICENSE.txt` (MIT), `vendor/PIXELFX-NOTICE.md`. |
+| 추가 관측 그림 | Kenney [Planets](https://kenney.nl/assets/planets)·[Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), Luis Zuno(Ansimuz) [Mountain at Dusk](https://opengameart.org/content/mountain-at-dusk-background), SquareFox [Ruined City](https://opengameart.org/content/ruined-city-background) | CC0. 색과 크기를 바꾸고 새 장면으로 조합했습니다. 원본 팩은 넣지 않았습니다. |
 | Galmuri11 | 이민서, [Galmuri](https://github.com/quiple/galmuri) | 제목·숫자용. `vendor/GALMURI-OFL.txt` (SIL OFL 1.1). |
 | Archive Sans KR | Adobe, [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) | 본문용 글꼴을 400 굵기 및 게임 내 글자로 축소, 이름 변경. `vendor/NOTO-OFL.txt` (SIL OFL 1.1). |
 
