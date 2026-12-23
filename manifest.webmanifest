@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "픽셀 폴 | PIXEL FALL",
+  "short_name": "픽셀 폴",
+  "description": "쏘면 무너지고 위 픽셀이 떨어지는 색 매칭 퍼즐",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#171b20",
+  "background_color": "#101218",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
