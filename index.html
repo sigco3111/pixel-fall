@@ -109,9 +109,25 @@ body{background-color:#0e1317;background-image:repeating-linear-gradient(90deg,#
 #save-warning p{margin:0 0 6px;font:12px/1.4 var(--body)}#save-warning div{display:flex;gap:6px;flex-wrap:wrap}
 #save-warning button{min-height:38px;border:1px solid #a98865;background:#352f29;color:#f7dcae;font:11px var(--body);padding:3px 7px}
 #save-warning button:focus-visible{outline:2px solid #ffcf99;outline-offset:1px}
+/* Put the picture and touch controls side by side on short, wide screens. */
+@media(orientation:landscape) and (min-width:620px) and (max-height:500px) and (pointer:coarse){
+ .site{width:100%;max-width:980px;padding-inline:8px}.top{height:40px;margin-bottom:6px}
+ .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+ .game{grid-column:1/-1;display:grid;grid-template-columns:minmax(312px,1fr) minmax(0,1.12fr);grid-template-rows:auto auto 74px minmax(198px,auto) auto;align-items:start}
+ .game>.console-head{grid-column:1/-1;grid-row:1;height:30px}.game>#checkpoint{grid-column:1/-1;grid-row:2}
+ .game>.instrument{grid-column:1;grid-row:3/5;min-height:0;padding:0;align-self:start}
+ .game>.scanline{grid-column:1;grid-row:5;height:25px;padding-inline:6px;align-self:start}
+ .game>.scan-panel{grid-column:2;grid-row:3;padding:3px 5px 4px;border-inline-start:1px solid #435048}
+ .game .scan-panel-title{gap:4px;margin-bottom:2px}.game #glyphs{min-height:27px}.game .scan-panel-title>span{display:none}
+ .game .bottom-key{min-height:36px}.game>.controls{grid-column:2;grid-row:4/6;min-width:0;padding:6px;border-inline-start:1px solid #435048}
+ .game .feed{min-height:44px}.game #live-score{display:inline}.game #state-msg{min-height:43px}
+ .game .optical-meter{display:none}.brief,.archive{width:100%}.brief .side-orbit{display:none}
+ .archive>.index{flex-direction:row;gap:4px}.archive .plate{min-width:0;display:flex;flex-direction:column;gap:2px;align-items:center;padding:3px}
+ .archive .plate-label{align-items:center;text-align:center;font-size:10px}.archive .plate canvas{width:36px;height:26px}
+}
 </style></head>
 <body><div class="site">
-<header class="top"><a class="identity" href="#play" aria-label="픽셀 폴"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2L41 12V32L22 42 3 32V12Z"/><circle cx="22" cy="22" r="11"/><path d="M8 30L35 14M22 10V34M16 22H28"/><rect x="19" y="19" width="6" height="6" class="star" /></svg><span><strong>픽셀 폴</strong><small>PIXEL FALL</small></span></a><div class="topright"><span class="prototype"><i></i> 공개판 <b>0.8.2</b></span><button id="motion" type="button" aria-pressed="false">효과 줄이기</button><button id="sound" type="button" aria-pressed="false" title="효과음 켜기 / 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l5 6m0-6-5 6"/></svg><span>소리 끔</span></button></div></header>
+<header class="top"><a class="identity" href="#play" aria-label="픽셀 폴"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2L41 12V32L22 42 3 32V12Z"/><circle cx="22" cy="22" r="11"/><path d="M8 30L35 14M22 10V34M16 22H28"/><rect x="19" y="19" width="6" height="6" class="star" /></svg><span><strong>픽셀 폴</strong><small>PIXEL FALL</small></span></a><div class="topright"><span class="prototype"><i></i> 공개판 <b>0.8.3</b></span><button id="motion" type="button" aria-pressed="false">효과 줄이기</button><button id="sound" type="button" aria-pressed="false" title="효과음 켜기 / 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l5 6m0-6-5 6"/></svg><span>소리 끔</span></button></div></header>
 <div class="layout">
 <aside class="brief" aria-label="스테이지 정보"><div class="side-orbit" aria-hidden="true"><svg viewBox="0 0 170 102"><path d="M85 3v96M16 52h138M59 12l52 78m-55 2 61-78"/><circle cx="85" cy="52" r="41"/><circle cx="85" cy="52" r="25"/><ellipse cx="85" cy="52" rx="66" ry="24" transform="rotate(-27 85 52)"/><path d="M85 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" class="orbit-fill"/><circle cx="122" cy="30" r="3" class="orbit-fill"/><circle cx="45" cy="74" r="2" class="orbit-fill"/></svg></div><div class="overline"><span>관측 일지</span><b id="file-id">01 / 125</b></div><h1 id="stage-title">밤의 관측소</h1><p id="stage-desc"></p>
 <div class="scoreplate"><div><small>스테이지 점수</small><strong id="score">0</strong></div><div><small>최고 기록</small><b id="best">–</b></div></div>
