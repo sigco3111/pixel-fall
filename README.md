@@ -1,4 +1,4 @@
-# 픽셀 폴 (PIXEL FALL) · v0.4.0
+# 픽셀 폴 (PIXEL FALL) · v0.4.1
 
 드러난 색을 골라 야간 관측 그림을 복원하는 퍼즐입니다. 수작업 스테이지 5개, 생성 스테이지 100개, 새 관측 그림 스테이지 10개가 있습니다. 대기열은 2단 고정 그리드입니다. 앞줄·뒷줄 어디든 표시된 프리즘을 바로 탭하거나 숫자 키 1–0을 눌러 7칸 발사대에 올립니다. 가로로 넘기지 않아도 됩니다.
 
@@ -10,6 +10,11 @@
 - 수정하려면 이 디렉터리에서 `python3 -m http.server 8000`을 실행하고 `http://localhost:8000/`을 엽니다. `python3 build.py --esbuild /path/to/esbuild`로 단일 HTML을 다시 만듭니다.
 - 그림 원본과 탄약 배치는 `stage-atlas.json`에 굽고, 브라우저용 동일 데이터를 `stage-atlas.mjs`에 함께 생성합니다. 런타임에 서버에서 그림을 받거나 그림을 새로 생성하지 않습니다. `node bake-atlas.mjs`로 재현할 수 있습니다.
 - 완료 여부와 최고 점수는 브라우저에만 저장합니다. 브라우저의 로컬 저장이 차단된 경우에도 플레이할 수 있습니다. 새로고침 뒤에는 기록이 보존되지 않습니다.
+
+## v0.4.1: 관측 소리
+
+- 기본은 음소거입니다. 상단 스피커 버튼으로 켜거나 끄며, 선택을 이 브라우저에 기억합니다. 소리를 켜 둔 경우에도 새로 열면 첫 조작 후에만 재생합니다.
+- 준비·대기·발사·타격·실패·완료의 짧은 소리를 분리했습니다. 숨 돌릴 틈 없이 맞을 때 소리가 겹치지 않도록 타격 간격을 제한합니다. 배경음은 추가하지 않았습니다.
 
 ## v0.4.0: 별빛 항해와 별빛 지평
 
@@ -55,6 +60,7 @@
 | --- | --- | --- |
 | Hit Spark | Patch 및 Hugo Duprez, [PixelFX 한국어판](https://github.com/sigco3111/pixelfx-ko), 커밋 `12631e3a175172dda11c4e0b5f04a69b8bf80a90` | 필수 모듈만 묶고 색을 재설정. `vendor/PIXELFX-LICENSE.txt` (MIT), `vendor/PIXELFX-NOTICE.md`. |
 | 추가 관측 그림 | Kenney [Planets](https://kenney.nl/assets/planets)·[Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), Luis Zuno(Ansimuz) [Mountain at Dusk](https://opengameart.org/content/mountain-at-dusk-background), SquareFox [Ruined City](https://opengameart.org/content/ruined-city-background) | CC0. 색과 크기를 바꾸고 새 장면으로 조합했습니다. 원본 팩은 넣지 않았습니다. |
+| 효과음 | [PixMerc](https://github.com/sigco3111/pixmerc) · 커밋 `dfaaf6453541bb6309c02f76909e0c96553eeee9` | 합성기로 만든 효과음 6개. 사운드 패치를 변경하고 내장했습니다. MIT, `vendor/PIXMERC-LICENSE.txt`. |
 | Galmuri11 | 이민서, [Galmuri](https://github.com/quiple/galmuri) | 제목·숫자용. `vendor/GALMURI-OFL.txt` (SIL OFL 1.1). |
 | Archive Sans KR | Adobe, [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) | 본문용 글꼴을 400 굵기 및 게임 내 글자로 축소, 이름 변경. `vendor/NOTO-OFL.txt` (SIL OFL 1.1). |
 
