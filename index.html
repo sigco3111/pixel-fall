@@ -400,9 +400,29 @@ body{background-color:#0e1317;background-image:repeating-linear-gradient(90deg,#
  .directory-pager:has(#directory-prev:disabled):has(#directory-next:disabled) button{display:none}
  .directory-list{padding:3px 10px 7px}
 }
+
+/* Gallery detail on narrow-height touch landscape: art and controls side by side. */
+@media (orientation:landscape) and (min-width:550px) and (max-height:430px) and (pointer:coarse){
+ #gallery:has(#gallery-detail:not([hidden])){max-height:calc(100dvh - 16px);scroll-padding-block-start:60px}
+ #gallery:has(#gallery-detail:not([hidden]))>.gallery-head{padding:3px 9px;align-items:center}
+ #gallery:has(#gallery-detail:not([hidden]))>.gallery-head>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+ #gallery:has(#gallery-detail:not([hidden]))>.gallery-head h2{margin:0;font-size:19px}
+ #gallery:has(#gallery-detail:not([hidden]))>.gallery-head button{min-height:44px}
+ #gallery-detail:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'art top' 'art caption' 'art actions' 'art nav' 'art notice';grid-template-rows:auto auto auto auto auto;gap:3px 8px;padding:5px 8px;align-items:start}
+ #gallery-detail .gallery-frame{grid-area:art;padding:4px;align-self:start}
+ #gallery-art{width:min(100%,min(288px,calc((100dvh - 94px) * 36 / 26)))}
+ .gallery-detail-top{grid-area:top}
+ #gallery-detail .gallery-scene{grid-area:caption;padding:2px 0}
+ #gallery-detail .gallery-scene h3{font-size:17px;margin:2px 0}
+ #gallery-detail .gallery-scene p{font-size:11px;line-height:1.35;margin:1px 0}
+ .gallery-detail-actions{grid-area:actions;gap:4px}
+ #gallery-detail :is(.gallery-bar button,.gallery-detail-actions button){padding:3px 6px;font-size:11px}
+ .gallery-detail-nav{grid-area:nav}
+ #gallery-save-status{grid-area:notice;margin:0;line-height:1.25;min-height:0}
+}
 </style></head>
 <body><div class="site">
-<header class="top"><a class="identity" href="#play" aria-label="픽셀 폴"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2L41 12V32L22 42 3 32V12Z"/><circle cx="22" cy="22" r="11"/><path d="M8 30L35 14M22 10V34M16 22H28"/><rect x="19" y="19" width="6" height="6" class="star" /></svg><span><strong>픽셀 폴</strong><small>PIXEL FALL</small></span></a><div class="topright"><span class="prototype"><i></i> 공개판 <b>0.25.3</b></span><button id="network-badge" type="button" aria-haspopup="dialog" hidden>오프라인</button><p id="network-announce" class="sr-only" role="status"></p><button id="motion" type="button" aria-pressed="false">효과 줄이기</button><button id="sound" type="button" aria-pressed="false" title="효과음 켜기 / 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l5 6m0-6-5 6"/></svg><span>소리 끔</span></button></div></header>
+<header class="top"><a class="identity" href="#play" aria-label="픽셀 폴"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2L41 12V32L22 42 3 32V12Z"/><circle cx="22" cy="22" r="11"/><path d="M8 30L35 14M22 10V34M16 22H28"/><rect x="19" y="19" width="6" height="6" class="star" /></svg><span><strong>픽셀 폴</strong><small>PIXEL FALL</small></span></a><div class="topright"><span class="prototype"><i></i> 공개판 <b>0.25.4</b></span><button id="network-badge" type="button" aria-haspopup="dialog" hidden>오프라인</button><p id="network-announce" class="sr-only" role="status"></p><button id="motion" type="button" aria-pressed="false">효과 줄이기</button><button id="sound" type="button" aria-pressed="false" title="효과음 켜기 / 끄기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l5 6m0-6-5 6"/></svg><span>소리 끔</span></button></div></header>
 <div class="layout">
 <aside class="brief" aria-label="스테이지 정보"><div class="side-orbit" aria-hidden="true"><svg viewBox="0 0 170 102"><path d="M85 3v96M16 52h138M59 12l52 78m-55 2 61-78"/><circle cx="85" cy="52" r="41"/><circle cx="85" cy="52" r="25"/><ellipse cx="85" cy="52" rx="66" ry="24" transform="rotate(-27 85 52)"/><path d="M85 42l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" class="orbit-fill"/><circle cx="122" cy="30" r="3" class="orbit-fill"/><circle cx="45" cy="74" r="2" class="orbit-fill"/></svg></div><div class="overline"><span>관측 일지</span><b id="file-id">01 / 190</b></div><h1 id="stage-title">밤의 관측소</h1><p id="stage-desc"></p>
 <div class="scoreplate"><div><small>스테이지 점수</small><strong id="score">0</strong></div><div><small>최고 기록</small><b id="best">–</b></div></div>
@@ -677,11 +697,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre></details></details></details><span>PIXEL FALL / 2D PUZZLE</span></footer>
 </div><dialog id="gallery" aria-labelledby="gallery-title"><form method="dialog" class="gallery-head"><div><span>RESTORED PLATES</span><h2 id="gallery-title">복원 갤러리</h2></div><button aria-label="갤러리 닫기" title="갤러리 닫기">닫기 ×</button></form><div id="gallery-tools" hidden><label>제목·초성·번호<input id="gallery-query" type="search" maxlength="80" spellcheck="false" autocomplete="off" placeholder="예: ㅂㅂㄱㅂ / 131-135"></label><label class="chapter-filter">관측 구역<select id="gallery-chapter"><option value="all">모든 구역</option></select></label><label>정렬<select id="gallery-sort"><option value="number">판 번호순</option><option value="score">높은 점수순</option></select></label><button type="button" id="gallery-reset" aria-label="갤러리 검색 조건 초기화">초기화</button><div id="gallery-pages" hidden><button id="gallery-page-prev" type="button">이전 페이지</button><span id="gallery-page" role="status"></span><button id="gallery-page-next" type="button">다음 페이지</button></div></div><div id="gallery-content"></div>
  <section id="gallery-detail" aria-labelledby="gallery-scene-title" hidden>
-  <div class="gallery-bar"><button id="gallery-back" type="button">그림 목록</button><span id="gallery-position"></span><button id="gallery-png" type="button">그림 저장</button></div>
+  <div class="gallery-bar gallery-detail-top"><button id="gallery-back" type="button">그림 목록</button><span id="gallery-position"></span><button id="gallery-png" type="button">그림 저장</button></div>
   <div class="gallery-frame"><canvas id="gallery-art" width="576" height="416" role="img" aria-label="복원한 픽셀 그림"></canvas></div>
   <div class="gallery-scene"><small id="gallery-scene-id"></small><h3 id="gallery-scene-title" tabindex="-1"></h3><p id="gallery-scene-desc"></p></div>
   <div class="gallery-detail-actions"><button id="gallery-replay" type="button">이 관측판 열기 ↗</button><button id="gallery-link" type="button" aria-haspopup="dialog" hidden>이 판 링크</button><button id="gallery-image-copy" type="button" hidden>그림 복사</button></div>
-  <div class="gallery-bar"><button id="gallery-prev" type="button">← 이전 그림</button><button id="gallery-next" type="button">다음 그림 →</button></div><p id="gallery-save-status" role="status"></p>
+  <div class="gallery-bar gallery-detail-nav"><button id="gallery-prev" type="button">← 이전 그림</button><button id="gallery-next" type="button">다음 그림 →</button></div><p id="gallery-save-status" role="status"></p>
  </section></dialog>
 <dialog id="directory" aria-labelledby="directory-title">
  <form method="dialog" class="gallery-head"><div><span>PLATE DIRECTORY</span><h2 id="directory-title">관측판 찾기</h2></div><div class="directory-head-actions"><button type="button" id="directory-reset" aria-label="관측판 검색 조건 초기화">초기화</button><button aria-label="찾기 닫기" title="찾기 닫기" autofocus>닫기 ×</button></div></form>
