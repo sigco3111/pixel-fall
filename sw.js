@@ -6,6 +6,9 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addA
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 const acceptable=r=>r.ok&&r.type==='basic'&&!r.redirected;
 function fallback(){return new Response('Pixel Fall is not cached on this browser yet.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+function cachedPage(response){
+ const headers=new Headers(response.headers);headers.delete('Content-Encoding');headers.delete('Content-Length');headers.set('Server-Timing','pf-cache');return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+}
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const u=new URL(e.request.url);
@@ -22,9 +25,9 @@ self.addEventListener('fetch',e=>{
     const save=cache.put(key,r.clone()).catch(()=>{});
     return {r,save};
    }
-   if(cache&&r.status>=500){const prior=await cache.match(key).catch(()=>null);if(prior)return {r:prior};}
+   if(cache&&r.status>=500){const prior=await cache.match(key).catch(()=>null);if(prior)return {r:page?cachedPage(prior):prior};}
    return {r};
-  }catch{return {r:(await cache?.match(key).catch(()=>null))??fallback()};}
+  }catch{const prior=await cache?.match(key).catch(()=>null);return {r:prior?(page?cachedPage(prior):prior):fallback()};}
  })();
  e.respondWith(task.then(x=>x.r));e.waitUntil(task.then(x=>x.save??null));
 });
